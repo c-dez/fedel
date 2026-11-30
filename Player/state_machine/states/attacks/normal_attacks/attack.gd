@@ -20,12 +20,7 @@ func attack() -> void:
 
 
 func rotate_hurtbox(delta: float) -> void:
-	var input := sm.player.get_input()
-	var direction := sm.player.transform.basis * Vector3(
-		input.x,
-		0.,
-		input.y
-	)
+	var direction := sm.player.get_direction()
 
 	if direction.length() < 0.1:
 		return

@@ -53,13 +53,7 @@ func gravity(delta: float) -> void:
 
 
 func move(_max_speed: float, _acceleration: float, _delta: float) -> void:
-	var input := get_input()
-	var direction := transform.basis * Vector3(
-		input.x,
-		0.0,
-		input.y
-	)
-
+	var direction := get_direction()
 	if direction.length() > 0.1:
 		var target_velocity := direction * _max_speed
 
@@ -77,6 +71,16 @@ func move(_max_speed: float, _acceleration: float, _delta: float) -> void:
 
 	rotate_skin_towards_direction(direction,10,_delta)
 
+func get_direction()->Vector3:
+	var input := get_input()
+	var direction := transform.basis * Vector3(
+		input.x,
+		0.,
+		input.y
+
+	)
+
+	return direction
 
 func _calculate_gravity() -> void:
 	_jump_velocity = 2.0 * jump_height / jump_time_to_peak
