@@ -3,9 +3,9 @@
 [ext_resource type="Shader" uid="uid://cwgornrv041hm" path="res://water/v3/waterV3.gdshader" id="1_vjr7g"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ktebk"]
-size = Vector2(10, 10)
-subdivide_width = 512
-subdivide_depth = 512
+size = Vector2(20, 20)
+subdivide_width = 64
+subdivide_depth = 64
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_h2yge"]
 noise_type = 2
@@ -17,16 +17,17 @@ seamless = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m1iq0"]
 render_priority = 0
 shader = ExtResource("1_vjr7g")
-shader_parameter/stepness = 0.7500000111759
-shader_parameter/color = Color(0, 0.340396, 0.5550296, 1)
+shader_parameter/stepness = 0.60000000894072
+shader_parameter/color = Color(0.14638072, 0.3265602, 0.5350203, 1)
 shader_parameter/sampling_distance = 0.01
 shader_parameter/noise = SubResource("NoiseTexture2D_0xm2m")
-shader_parameter/noise_intensity = 0.10000000149012
-shader_parameter/amplitude1 = 0.395
+shader_parameter/noise_intensity = 0.08999999798832
+shader_parameter/speed = 1.5350000000000001
+shader_parameter/amplitude1 = 0.5
 shader_parameter/amplitude2 = 0.2
-shader_parameter/wave_count1 = 0.5
-shader_parameter/wave_count2 = 0.8
-shader_parameter/time_scale = 0.03999999910592
+shader_parameter/frecuency1 = 0.5
+shader_parameter/frecuency2 = 0.8
+shader_parameter/time_scale = 0.05
 
 [node name="Water" type="MeshInstance3D" unique_id=121405312]
 mesh = SubResource("PlaneMesh_ktebk")

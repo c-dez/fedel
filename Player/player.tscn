@@ -49,7 +49,6 @@ mesh = SubResource("BoxMesh_ktebk")
 
 [node name="StateLabel" type="Label" parent="." unique_id=1516170203]
 unique_name_in_owner = true
-visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 

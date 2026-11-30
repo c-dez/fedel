@@ -55,6 +55,7 @@ func reset_attack_index() -> void:
 # DEBUG ------------------------------------------------------
 func state_label() -> void:
 	var label: Label = %StateLabel
+	var fps = Engine.get_frames_per_second()
 	if Input.is_action_just_pressed('debug'):
 		label.visible = !label.visible
 
@@ -63,7 +64,8 @@ func state_label() -> void:
 		'--STATE MACHINE-- \n',
 		'State: ', current_state.name.to_upper(), '\n',
 		'normal attack index(numero de proximo ataque): ', normal_attack_index, '\n',
-		'heavy attack index: ', heavy_attack_index
+		'heavy attack index: ', heavy_attack_index,'\n',
+		'FPS: ', fps
 		)
 
 
