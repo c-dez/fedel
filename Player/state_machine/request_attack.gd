@@ -36,7 +36,7 @@ func start_normal_attack() -> void:
 		if sm.heavy_attack_index == 0:
 			match sm.normal_attack_index:
 				0: # x
-					sm.on_state_change(sm.current_state, 'fireballattackstate')
+					sm.on_state_change(sm.current_state, 'attack')
 					sm.combo_label('x')
 				1: # x, x
 					sm.on_state_change(sm.current_state, 'fireballattackstate')

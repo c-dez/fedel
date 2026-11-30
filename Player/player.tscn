@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dcibmacockb42" path="res://Player/state_machine/states/idle.gd" id="7_00tjw"]
 [ext_resource type="Script" uid="uid://cr1d3xs3f11l7" path="res://Player/state_machine/states/move.gd" id="8_00tjw"]
 [ext_resource type="Script" uid="uid://n6gjy27jfg4w" path="res://Player/state_machine/states/recovery.gd" id="11_apopc"]
+[ext_resource type="Script" uid="uid://bklpjglqattej" path="res://Player/state_machine/states/attacks/normal_attacks/attack.gd" id="11_lfmf2"]
 [ext_resource type="Script" uid="uid://fy8ptwo2glma" path="res://Player/state_machine/states/dodge.gd" id="12_5htga"]
 [ext_resource type="Script" uid="uid://cnkyx8wp0j8j" path="res://Player/state_machine/states/attacks/normal_attacks/fireball_attack_state.gd" id="12_dkpta"]
 [ext_resource type="Script" uid="uid://54w113tho1yf" path="res://Player/state_machine/states/attacks/heavy_attacks/heavy_attack_state.gd" id="12_gu6f8"]
@@ -27,9 +28,13 @@ albedo_color = Color(1, 0.39215687, 1, 1)
 material = SubResource("StandardMaterial3D_latbv")
 size = Vector3(1, 1, 0.3310547)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktebk"]
+size = Vector3(2, 1.752, 1)
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_latbv"]
 
 [node name="Player" type="CharacterBody3D" unique_id=873849799 groups=["player"]]
+collision_layer = 3
 script = ExtResource("1_l8h54")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1265757587]
@@ -106,6 +111,22 @@ attack_duration = 0.6
 script = ExtResource("14_dkpta")
 attack_duration = 0.5
 metadata/_custom_type_script = "uid://qx22m674f1ig"
+
+[node name="Attack" type="Node" parent="StateMachine/NormalAttacksStates" unique_id=508883085]
+script = ExtResource("11_lfmf2")
+metadata/_custom_type_script = "uid://cpcy032ua7act"
+
+[node name="Hurtbox" type="Node3D" parent="StateMachine/NormalAttacksStates/Attack" unique_id=514474476]
+
+[node name="Area3D" type="Area3D" parent="StateMachine/NormalAttacksStates/Attack/Hurtbox" unique_id=934914572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.95769954)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StateMachine/NormalAttacksStates/Attack/Hurtbox/Area3D" unique_id=70763524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024230957, 0.3762207, 0)
+shape = SubResource("BoxShape3D_ktebk")
 
 [node name="HeavyAttacksStates" type="Node" parent="StateMachine" unique_id=452339951]
 

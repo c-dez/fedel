@@ -126,7 +126,7 @@ shape = SubResource("CapsuleShape3D_ig7tw")
 metadata/_edit_lock_ = true
 
 [node name="Dummy4" type="CharacterBody3D" parent="." unique_id=2112535635 groups=["enemy"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.361512, 7.808326, 9.841082)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.93161, 6.5685015, 47.389244)
 collision_layer = 5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Dummy4" unique_id=1775984542]
