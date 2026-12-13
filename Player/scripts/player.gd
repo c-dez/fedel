@@ -29,18 +29,9 @@ func _process(_delta: float) -> void:
 	skin.global_position = global_position
 
 
-
 func _physics_process(delta: float) -> void:
 	gravity(delta)
 	move_and_slide()
-
-
-func get_input() -> Vector2:
-	var input := Input.get_vector(
-		'left', 'right',
-		'up', 'down'
-	)
-	return input
 
 
 func gravity(delta: float) -> void:
@@ -69,18 +60,28 @@ func move(_max_speed: float, _acceleration: float, _delta: float) -> void:
 			_delta * _acceleration
 		)
 
-	rotate_skin_towards_direction(direction,10,_delta)
+	rotate_skin_towards_direction(direction, 10, _delta)
 
-func get_direction()->Vector3:
+	
+func get_input() -> Vector2:
+	var input := Input.get_vector(
+		'left', 'right',
+		'up', 'down'
+	)
+
+	return input
+
+
+func get_direction() -> Vector3:
 	var input := get_input()
 	var direction := transform.basis * Vector3(
 		input.x,
 		0.,
 		input.y
-
 	)
 
 	return direction
+
 
 func _calculate_gravity() -> void:
 	_jump_velocity = 2.0 * jump_height / jump_time_to_peak
@@ -93,7 +94,6 @@ func rotate_skin_towards_direction(
     speed: float,
     delta: float
 ) -> void:
-
 	if direction.length_squared() < 0.1:
 		return
 

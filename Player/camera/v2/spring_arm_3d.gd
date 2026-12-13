@@ -28,9 +28,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			rotation.x = clamp(rotation.x, min_rad, max_rad)
 
 			rotation.z = clamp(rotation.z, 0, 0)
+		
 					
-func _process(delta: float) -> void:
-
+func _process(_delta: float) -> void:
 	var joy_x := Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
 	var joy_y := Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
 
