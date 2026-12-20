@@ -21,7 +21,7 @@ func _ready() -> void:
 	pass
 var index = 0
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed('normal_attack'):
+	if Input.is_action_just_pressed('lmb'):
 		if index > faces_array.size() - 1:
 			index = 0
 		

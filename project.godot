@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Fiedel"
+config/name="Fiedel(ROTO)"
 run/main_scene="uid://b4vhyvdcfahvc"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -27,8 +27,7 @@ folder_colors={
 "res://Player/camera/v1/": "red",
 "res://Player/state_machine/states/attacks/": "orange",
 "res://Player/state_machine/states/attacks/heavy_attacks/old/": "red",
-"res://Player/state_machine/states/attacks/normal_attacks/old/": "red",
-"res://PlayerFirstPerson/": "orange"
+"res://Player/state_machine/states/attacks/normal_attacks/old/": "red"
 }
 
 [global_group]

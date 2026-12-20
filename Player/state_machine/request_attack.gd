@@ -17,13 +17,13 @@ func _process(_delta: float) -> void:
 
 
 func request_normal_attack() ->void:
-	if Input.is_action_just_pressed('normal_attack'):
+	if Input.is_action_just_pressed('lmb'):
 		if sm.player.is_on_floor():
 			request_next_normal_attack = true
 
 
 func request_heavy_attack() -> void:
-	if Input.is_action_just_pressed('heavy_attack'):
+	if Input.is_action_just_pressed('rmb'):
 		if sm.player.is_on_floor():
 			request_next_heavy_attack = true
 

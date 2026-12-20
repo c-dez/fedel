@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4vhyvdcfahvc"]
 
 [ext_resource type="PackedScene" uid="uid://13b1puvx8g06" path="res://water/v3/water.tscn" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://8m3ufdrslh3" path="res://PlayerFirstPerson/playerFPS.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bpplupp6kx8ye" path="res://Player/player.tscn" id="2_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -133,9 +133,6 @@ metadata/_edit_lock_ = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy4" unique_id=2003341173]
 shape = SubResource("CapsuleShape3D_ig7tw")
 metadata/_edit_lock_ = true
-
-[node name="PlayerFP" parent="." unique_id=873849799 instance=ExtResource("2_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.286851, 0)
 
 [node name="WatarContainer" type="Node3D" parent="." unique_id=1322133816]
 
@@ -333,3 +330,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 145.19
 
 [node name="Water36" parent="WatarContainer" unique_id=1250364619 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 164.61078)
+
+[node name="Player" parent="." unique_id=873849799 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.765408, 0)

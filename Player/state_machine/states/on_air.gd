@@ -1,5 +1,5 @@
 extends State
-class_name OnAirState
+# class_name OnAirState 
 
 ## Esta clase se encarga de movimiento en el aire y de vigilar si player solicita un siguiente salto y toma la desicion de cambiar al siguiente estado idle o jump 
 
@@ -28,7 +28,7 @@ func physics_process(_delta: float) -> void:
 
 		
 func request_jump() -> void:
-	if Input.is_action_just_pressed('jump'):
+	if Input.is_action_just_pressed('space'):
 		request_next_jump = true
 
 

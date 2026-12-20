@@ -6,7 +6,8 @@ class_name Player
 # @export_category('Movement')
 # @export var max_speed: float = 10.0
 # @export var acceleration: float = 50.0
-
+@export_category('camera_sens')
+@export var mouse_sens:float = .2
 @export_category('jump')
 @export var jump_height: float = 2.0
 @export var jump_time_to_peak: float = 0.5
@@ -16,7 +17,7 @@ var _jump_velocity: float
 var _jump_gravity: float
 var _jump_fall_gravity: float
 
-@onready var camera = get_node('SpringArm3D')
+@onready var camera = get_node('FPCamera')
 @onready var skin: Node3D = %Skin
 
 
@@ -27,6 +28,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	skin.global_position = global_position
+	pass
 
 
 func _physics_process(delta: float) -> void:

@@ -19,7 +19,7 @@ func _ready() -> void:
 	
 func _process(_delta: float) -> void:
 	if sm.current_state != self:
-		if Input.is_action_just_pressed('heavy_attack'):
+		if Input.is_action_just_pressed('rmb'):
 			if player.is_on_floor():
 				emit_signal('change_state_to', sm.current_state, self.name.to_lower())
 
@@ -32,7 +32,7 @@ func enter() -> void:
 
 
 func process(_delta: float) -> void:
-	if Input.is_action_just_pressed('heavy_attack'):
+	if Input.is_action_just_pressed('rmb'):
 		request_attack()
 
 
