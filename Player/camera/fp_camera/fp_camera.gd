@@ -11,13 +11,15 @@ extends Camera3D
 @export var joy_dead_zone: float = 0.1
 @export var joy_sens: float = 2.0
 
-
+@onready var muzzle:Node3D = owner.get_node('Muzzle')
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	var center := get_viewport().get_visible_rect().size / 2.0
 	get_viewport().warp_mouse(center)
+
+	# muzzle.top_level = true
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -49,7 +51,7 @@ func _process(_delta: float) -> void:
 		joy_sens *1
 	)
 
-
+	muzzle.rotation.x = rotation.x
 func rotate_camera(x: float, y: float, sensitivity: float) -> void:
 
 	# Rotación horizontal: Player

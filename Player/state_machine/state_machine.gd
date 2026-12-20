@@ -18,7 +18,7 @@ var heavy_attack_index: int = 0
 
 func _ready() -> void:
 	super._ready()
-	_add_attakcs_states_to_states_dic()
+	# _add_attakcs_states_to_states_dic()
 
 
 func _process(_delta: float) -> void:
@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
 
 	state_label()
 
-
+## deprecated
 func _add_attakcs_states_to_states_dic() -> void:
 	## Nodo solo usado para organizar
 	var normal_attacks_states_node: Node = get_node('NormalAttacksStates')

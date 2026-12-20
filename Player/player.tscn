@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://cr1d3xs3f11l7" path="res://Player/state_machine/states/move.gd" id="8_00tjw"]
 [ext_resource type="Script" uid="uid://n6gjy27jfg4w" path="res://Player/state_machine/states/recovery.gd" id="11_apopc"]
 [ext_resource type="Script" uid="uid://fy8ptwo2glma" path="res://Player/state_machine/states/dodge.gd" id="12_5htga"]
-[ext_resource type="Script" uid="uid://54w113tho1yf" path="res://Player/state_machine/states/attacks/heavy_attacks/heavy_attack_state.gd" id="12_gu6f8"]
 [ext_resource type="Script" uid="uid://ce01rpse07v35" path="res://Player/state_machine/states/on_air.gd" id="12_lfmf2"]
 [ext_resource type="PackedScene" uid="uid://c4p8oj350xpta" path="res://Player/camera/fp_camera/fp_camera.tscn" id="14_gu6f8"]
 [ext_resource type="Script" uid="uid://dkypcl4xburb6" path="res://Player/state_machine/request_attack.gd" id="14_lfmf2"]
@@ -100,21 +99,19 @@ metadata/_custom_type_script = "uid://bjhk7q5skhk76"
 [node name="RequestAttack" type="Node" parent="StateMachine" unique_id=923023751]
 script = ExtResource("14_lfmf2")
 
-[node name="NormalAttacksStates" type="Node" parent="StateMachine" unique_id=1917263505]
-
-[node name="HeavyAttacksStates" type="Node" parent="StateMachine" unique_id=452339951]
-
-[node name="HeavyAttackState" type="Node" parent="StateMachine/HeavyAttacksStates" unique_id=1328555526]
-script = ExtResource("12_gu6f8")
-metadata/_custom_type_script = "uid://bjhk7q5skhk76"
-
 [node name="OnAir" type="Node" parent="StateMachine" unique_id=434966521]
 script = ExtResource("12_lfmf2")
 metadata/_custom_type_script = "uid://bjhk7q5skhk76"
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=1474674402]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8626766, -0.78313273)
 script = ExtResource("16_lfmf2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Muzzle" unique_id=308008789]
+transform = Transform3D(1, 0, 0, 0, 0.3067053, 0, 0, 0, 1, 0, 0.44711077, -0.33447266)
+visible = false
+mesh = SubResource("BoxMesh_ktebk")
 
 [node name="TargetComponent" parent="." unique_id=1477546706 instance=ExtResource("16_pisgm")]
 unique_name_in_owner = true
