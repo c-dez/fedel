@@ -2,7 +2,7 @@ extends Camera3D
 class_name CameraFP
 
 @onready var player:Player= owner
-@onready var max_rad := deg_to_rad(10)
+@onready var max_rad := deg_to_rad(50)
 @onready var min_rad := deg_to_rad(-60)
 @export var joy_dead_zone: float = 0.1
 @export var joy_sens: float = 2.0

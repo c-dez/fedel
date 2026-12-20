@@ -18,7 +18,7 @@ func _process(_delta: float) -> void:
 
 	
 	if sm.current_state != self:
-		if Input.is_action_just_pressed('jump'):
+		if Input.is_action_just_pressed('space'):
 			if _coyote_timer <= COYOTE_TIME:
 				emit_signal('change_state_to', sm.current_state, 'jump')
 				_coyote_timer = 0

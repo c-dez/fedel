@@ -31,6 +31,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	skin.global_position = global_position
 
+	# exit
+	if Input.is_action_just_pressed('exit'):
+		get_tree().quit()
+
+
 
 func _physics_process(delta: float) -> void:
 	gravity(delta)

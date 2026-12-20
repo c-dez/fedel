@@ -28,7 +28,7 @@ func physics_process(_delta: float) -> void:
 
 		
 func request_jump() -> void:
-	if Input.is_action_just_pressed('jump'):
+	if Input.is_action_just_pressed('space'):
 		request_next_jump = true
 
 

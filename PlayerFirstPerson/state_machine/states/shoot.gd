@@ -10,7 +10,7 @@ func _ready() -> void:
 	muzzle = sm.player.camera.get_node('Muzzle')
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed('normal_attack'):
+	if Input.is_action_just_pressed('lmb'):
 		# print('shoot')
 		var f:FireBall = fireball.instantiate()
 		muzzle.add_child(f)
