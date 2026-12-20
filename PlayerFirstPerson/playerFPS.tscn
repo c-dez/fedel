@@ -24,11 +24,13 @@ collision_layer = 3
 script = ExtResource("1_krl4u")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1265757587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_hvfyp")
 metadata/_edit_lock_ = true
 
 [node name="Skin" type="Node3D" parent="." unique_id=126926802]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 metadata/_edit_lock_ = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Skin" unique_id=14726940]
@@ -39,27 +41,8 @@ mesh = SubResource("CapsuleMesh_ktebk")
 transform = Transform3D(1, 0, 0, 0, 0.3067053, 0, 0, 0, 1, 0, 0.44711077, -0.33447266)
 mesh = SubResource("BoxMesh_ktebk")
 
-[node name="StateLabel" type="Label" parent="." unique_id=1516170203]
-unique_name_in_owner = true
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="ComboLabel" type="Label" parent="." unique_id=1100611068]
-unique_name_in_owner = true
-visible = false
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -23.0
-offset_right = 20.0
-grow_horizontal = 2
-grow_vertical = 0
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=566218763]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5132791, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5132791, 0)
 script = ExtResource("2_rrdct")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1976848762]
@@ -76,3 +59,24 @@ script = ExtResource("6_5rmtt")
 
 [node name="OnAir" type="Node" parent="StateMachine" unique_id=1738397984]
 script = ExtResource("14_l4ffs")
+
+[node name="Labels" type="Node" parent="." unique_id=1680599832]
+
+[node name="StateLabel" type="Label" parent="Labels" unique_id=1516170203]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ComboLabel" type="Label" parent="Labels" unique_id=1100611068]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
