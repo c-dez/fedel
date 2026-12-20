@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bpplupp6kx8ye"]
 
 [ext_resource type="Script" uid="uid://dpa8j0lbrbhvl" path="res://Player/scripts/player.gd" id="1_l8h54"]
+[ext_resource type="PackedScene" uid="uid://cq7i6ubesp0w6" path="res://models/model_test.tscn" id="2_pisgm"]
 [ext_resource type="Script" uid="uid://mihungoqau0c" path="res://Player/state_machine/state_machine.gd" id="6_apopc"]
 [ext_resource type="Script" uid="uid://dcibmacockb42" path="res://Player/state_machine/states/idle.gd" id="7_00tjw"]
 [ext_resource type="Script" uid="uid://cr1d3xs3f11l7" path="res://Player/state_machine/states/move.gd" id="8_00tjw"]
@@ -43,14 +44,19 @@ metadata/_edit_lock_ = true
 
 [node name="Skin" type="Node3D" parent="." unique_id=126926802]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 metadata/_edit_lock_ = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Skin" unique_id=14726940]
+visible = false
 mesh = SubResource("CapsuleMesh_ktebk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Skin/Mesh" unique_id=657584417]
 transform = Transform3D(1, 0, 0, 0, 0.3067053, 0, 0, 0, 1, 0, 0.44711077, -0.33447266)
 mesh = SubResource("BoxMesh_ktebk")
+
+[node name="model_test" parent="Skin" unique_id=257878597 instance=ExtResource("2_pisgm")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -1, 0)
 
 [node name="StateLabel" type="Label" parent="." unique_id=1516170203]
 unique_name_in_owner = true
@@ -125,7 +131,6 @@ collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StateMachine/NormalAttacksStates/Attack/Hurtbox/Area3D" unique_id=70763524]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024230957, 0.3762207, 0)
 shape = SubResource("BoxShape3D_ktebk")
 
 [node name="HeavyAttacksStates" type="Node" parent="StateMachine" unique_id=452339951]
@@ -151,3 +156,4 @@ spring_length = 5.0
 script = ExtResource("14_gu6f8")
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1903364947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7425773, 0)

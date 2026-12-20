@@ -4,7 +4,7 @@ extends SpringArm3D
 @onready var player:Player= owner
 @onready var max_rad := deg_to_rad(10)
 @onready var min_rad := deg_to_rad(-60)
-var mouse_sens = 00.1
+var mouse_sens = 00.9
 @export var joy_dead_zone: float = 0.1
 @export var joy_sens: float = 2.0
 
