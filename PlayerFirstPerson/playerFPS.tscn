@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ojfi3hbl7505" path="res://PlayerFirstPerson/state_machine/states/idle.gd" id="4_xdkge"]
 [ext_resource type="Script" uid="uid://cr1e2eehwduba" path="res://PlayerFirstPerson/state_machine/states/move.gd" id="5_4s8q2"]
 [ext_resource type="Script" uid="uid://juh2qplrbgtj" path="res://PlayerFirstPerson/state_machine/states/jump.gd" id="6_5rmtt"]
+[ext_resource type="Script" uid="uid://cm472pqwr0hqn" path="res://PlayerFirstPerson/state_machine/states/shoot.gd" id="8_vja2l"]
 [ext_resource type="Script" uid="uid://bw13pmamr6e1v" path="res://PlayerFirstPerson/state_machine/states/on_air.gd" id="14_l4ffs"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvfyp"]
@@ -45,6 +46,9 @@ mesh = SubResource("BoxMesh_ktebk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5132791, 0)
 script = ExtResource("2_rrdct")
 
+[node name="Muzzle" type="Node3D" parent="CameraFP" unique_id=1965523632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8063091)
+
 [node name="StateMachine" type="Node" parent="." unique_id=1976848762]
 script = ExtResource("3_jkdkr")
 
@@ -59,6 +63,9 @@ script = ExtResource("6_5rmtt")
 
 [node name="OnAir" type="Node" parent="StateMachine" unique_id=1738397984]
 script = ExtResource("14_l4ffs")
+
+[node name="Shoot" type="Node" parent="StateMachine" unique_id=931072441]
+script = ExtResource("8_vja2l")
 
 [node name="Labels" type="Node" parent="." unique_id=1680599832]
 
