@@ -19,7 +19,7 @@ var _jump_gravity: float
 var _jump_fall_gravity: float
 
 # @onready var camera = get_node('SpringArm3D')
-@onready var camera = $Camera3D
+@onready var camera = $CameraFP
 @onready var skin: Node3D = %Skin
 
 
