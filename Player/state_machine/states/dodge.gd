@@ -2,7 +2,7 @@ extends State
 
 # Dodge state
 
-@export var dodge_jump_speed: int = 5
+@export var dodge_jump_speed: float = 5.0
 @export var dodge_speed: float = 12.0
 
 const DODGE_DURATION: float = 0.4
@@ -24,6 +24,7 @@ func _process(_delta: float) -> void:
 
 func physics_process(delta: float) -> void:
 	dodge(delta)
+	sm.player.gravity(delta)
 
 
 func enter() -> void:
@@ -68,4 +69,4 @@ func request_dodge() -> void:
 
 
 func _on_dodge_timer_timeout() -> void:
-	emit_signal('change_state_to', self, 'idle')
+	emit_signal('change_state_to', self, 'onair')

@@ -22,11 +22,25 @@ func process(delta: float) -> void:
 	check_request_jump(delta)
 
 
-func physics_process(_delta: float) -> void:
-	sm.player.move(max_speed, acceleration, _delta)
+func physics_process(delta: float) -> void:
+	if sm.shield_charge == sm.SHIELD_CHARGE.overcharge:
+		if Input.is_action_pressed("space"):
+			var levitation_speed := 3.0
+
+			sm.player.velocity.y = move_toward(
+            sm.player.velocity.y,
+            levitation_speed,
+            10.0 * delta
+			)
+		else:
+			levitate_gravity(delta)
+	else:
+		sm.player.gravity(delta)
+
+	sm.player.move(max_speed, acceleration, delta)
 	transition_to_state()
 
-		
+
 func request_jump() -> void:
 	if Input.is_action_just_pressed('space'):
 		request_next_jump = true
@@ -48,3 +62,11 @@ func transition_to_state() -> void:
 			emit_signal('change_state_to', self, 'jump')
 		else:
 			emit_signal('change_state_to', self, 'idle')
+
+
+func levitate_gravity(delta: float) -> void:
+	var gravity := 3.0
+	var terminal_velocity := -3.
+
+	sm.player.velocity.y -= gravity * delta
+	sm.player.velocity.y = maxf(sm.player.velocity.y, terminal_velocity)

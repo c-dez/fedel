@@ -1,11 +1,7 @@
 extends CharacterBody3D
 class_name Player
 
-## Clase que controla el comportamiento del jugador en el juego 3D.
-## Proporciona funcionalidades para el movimiento, salto, gravedad y rotación del personaje.
-# @export_category('Movement')
-# @export var max_speed: float = 10.0
-# @export var acceleration: float = 50.0
+
 @export_category('camera_sens')
 @export var mouse_sens:float = .2
 @export_category('jump')
@@ -31,8 +27,7 @@ func _process(_delta: float) -> void:
 	pass
 
 
-func _physics_process(delta: float) -> void:
-	gravity(delta)
+func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 

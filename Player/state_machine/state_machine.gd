@@ -4,7 +4,6 @@ class_name PlayerStateMachine
 ## StateMachine de Player
 
 
-
 var is_attacking: bool = false
 var request_next_normal_attack: bool = false
 var request_next_heavy_attack: bool = false
@@ -15,10 +14,22 @@ var heavy_attack_index: int = 0
 @onready var muzzle: Node3D = owner.get_node('Muzzle')
 @onready var player: Player = owner
 
+# shield component
+@onready var shield: Node3D = player.get_node('ShieldComponent')
+
+# power stances
+enum SHIELD_CHARGE {
+	normal,
+	overcharge
+}
+var shield_charge = SHIELD_CHARGE.normal
+
 
 func _ready() -> void:
 	super._ready()
 	# _add_attakcs_states_to_states_dic()
+
+	shield.connect('shield_fully_charged', _on_shield_fully_charged)
 
 
 func _process(_delta: float) -> void:
@@ -27,24 +38,24 @@ func _process(_delta: float) -> void:
 	state_label()
 
 ## deprecated
-func _add_attakcs_states_to_states_dic() -> void:
-	## Nodo solo usado para organizar
-	var normal_attacks_states_node: Node = get_node('NormalAttacksStates')
-	var heavy_attacks_states_node: Node = get_node('HeavyAttacksStates')
+# func _add_attakcs_states_to_states_dic() -> void:
+# 	## Nodo solo usado para organizar
+# 	var normal_attacks_states_node: Node = get_node('NormalAttacksStates')
+# 	var heavy_attacks_states_node: Node = get_node('HeavyAttacksStates')
 
-	for child in normal_attacks_states_node.get_children():
-		if child is NormalAttackState:
-			child.sm = self
-			child.change_state_to.connect(on_state_change)
+# 	for child in normal_attacks_states_node.get_children():
+# 		if child is NormalAttackState:
+# 			child.sm = self
+# 			child.change_state_to.connect(on_state_change)
 
-			states[child.name.to_lower()] = child
+# 			states[child.name.to_lower()] = child
 
-	for child in heavy_attacks_states_node.get_children():
-		if child is HeavyAttackState:
-			child.sm = self
-			child.change_state_to.connect(on_state_change)
+# 	for child in heavy_attacks_states_node.get_children():
+# 		if child is HeavyAttackState:
+# 			child.sm = self
+# 			child.change_state_to.connect(on_state_change)
 
-			states[child.name.to_lower()] = child
+# 			states[child.name.to_lower()] = child
 
 
 func reset_attack_index() -> void:
@@ -64,7 +75,7 @@ func state_label() -> void:
 		'--STATE MACHINE-- \n',
 		'State: ', current_state.name.to_upper(), '\n',
 		'normal attack index(numero de proximo ataque): ', normal_attack_index, '\n',
-		'heavy attack index: ', heavy_attack_index,'\n',
+		'heavy attack index: ', heavy_attack_index, '\n',
 		'FPS: ', fps
 		)
 
@@ -80,3 +91,7 @@ func combo_label(string: String) -> void:
 		'ATTACK STRING \n',
 		array
 	)
+
+
+func _on_shield_fully_charged() -> void:
+	shield_charge = SHIELD_CHARGE.overcharge
