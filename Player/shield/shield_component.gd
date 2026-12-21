@@ -5,7 +5,7 @@ signal shield_fully_charged
 @export var max_energy: float = 100
 @export var energy_per_hit: float = 20
 
-var energy: int = 0
+var energy: float = 0
 @onready var shield_visual: MeshInstance3D = $ShieldVisual
 @onready var shield_area: Area3D = $ShieldArea
 @onready var shield_material:ShaderMaterial = $ShieldVisual.get_active_material(0) as ShaderMaterial
@@ -36,7 +36,7 @@ func _on_shield_area_enter(projectile: Area3D):
 	
 
 	var previus_energy := energy
-	energy = mini(
+	energy = minf(
 		energy + energy_per_hit, # TODO: energy_per_hit debe ser obtenido desde el projectile
 		max_energy
 	)
