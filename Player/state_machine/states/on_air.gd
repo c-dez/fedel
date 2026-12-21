@@ -4,7 +4,7 @@ extends State
 ## Esta clase se encarga de movimiento en el aire y de vigilar si player solicita un siguiente salto y toma la desicion de cambiar al siguiente estado idle o jump 
 
 
-@export var max_speed: float = 12.0
+@export var max_speed: float = 13.0
 @export var acceleration: float = 30.0
 var request_next_jump: bool = false
 var jump_time: float = 0.0

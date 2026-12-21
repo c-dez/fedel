@@ -108,11 +108,6 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8626766, -0.78313273)
 script = ExtResource("16_lfmf2")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Muzzle" unique_id=308008789]
-transform = Transform3D(1, 0, 0, 0, 0.3067053, 0, 0, 0, 1, 0, 0.44711077, -0.33447266)
-visible = false
-mesh = SubResource("BoxMesh_ktebk")
-
 [node name="TargetComponent" parent="." unique_id=1477546706 instance=ExtResource("16_pisgm")]
 unique_name_in_owner = true
 
