@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://n6gjy27jfg4w" path="res://Player/state_machine/states/recovery.gd" id="11_apopc"]
 [ext_resource type="Script" uid="uid://fy8ptwo2glma" path="res://Player/state_machine/states/dodge.gd" id="12_5htga"]
 [ext_resource type="Script" uid="uid://ce01rpse07v35" path="res://Player/state_machine/states/on_air.gd" id="12_lfmf2"]
+[ext_resource type="Script" uid="uid://cjc2wuocwvwkw" path="res://Player/ui/player_ui.gd" id="14_dkpta"]
 [ext_resource type="PackedScene" uid="uid://c4p8oj350xpta" path="res://Player/camera/fp_camera/fp_camera.tscn" id="14_gu6f8"]
 [ext_resource type="Script" uid="uid://dkypcl4xburb6" path="res://Player/state_machine/request_attack.gd" id="14_lfmf2"]
 [ext_resource type="Script" uid="uid://dq63fxg712va8" path="res://Player/state_machine/states/jump.gd" id="15_dkpta"]
@@ -113,3 +114,30 @@ unique_name_in_owner = true
 
 [node name="FPCamera" parent="." unique_id=381484630 instance=ExtResource("14_gu6f8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6901557, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=733361650]
+script = ExtResource("14_dkpta")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1038032098]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -27.0
+offset_right = 125.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=831841388]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1148164501]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1915052571]
+custom_minimum_size = Vector2(250, 20)
+layout_mode = 2
+step = 1.0
