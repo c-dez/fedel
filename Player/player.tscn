@@ -36,6 +36,8 @@ shader_parameter/opacity = 0.12
 shader_parameter/edge_intensity = 0.8
 shader_parameter/wave_speed = 8.0
 shader_parameter/wave_scale = 8.0
+shader_parameter/overload = 0.0
+shader_parameter/overload_color = Color(0.8, 0.3, 1, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
 material = SubResource("ShaderMaterial_gu6f8")
