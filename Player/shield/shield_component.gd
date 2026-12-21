@@ -2,12 +2,13 @@ extends Node3D
 
 signal energy_changed(value: float)
 signal shield_fully_charged
-@export var max_energy: int = 100
-@export var energy_per_hit: int = 20
+@export var max_energy: float = 100
+@export var energy_per_hit: float = 20
 
 var energy: int = 0
 @onready var shield_visual: MeshInstance3D = $ShieldVisual
 @onready var shield_area: Area3D = $ShieldArea
+@onready var shield_material:ShaderMaterial = $ShieldVisual.get_active_material(0) as ShaderMaterial
 
 var shield_active: bool = false
 
@@ -17,78 +18,91 @@ var shield_active: bool = false
 
 
 func _ready() -> void:
-    shield_area.connect('area_entered', _on_shield_area_enter)
+	shield_area.connect('area_entered', _on_shield_area_enter)
 
-    
+	
 func _process(_delta: float) -> void:
-    # crear tween
-    # print(shield_area.monitoring)
-    shield_active = Input.is_action_pressed('rmb')
-    shield_visual.visible = shield_active
-    shield_area.monitoring = shield_active
-    shield_area.monitorable = shield_active
+	# crear tween
+	# print(shield_area.monitoring)
+	shield_active = Input.is_action_pressed('rmb')
+	shield_visual.visible = shield_active
+	shield_area.monitoring = shield_active
+	shield_area.monitorable = shield_active
 
 
 func _on_shield_area_enter(projectile: Area3D):
-    if shield_active == false:
-        return
-    
+	if shield_active == false:
+		return
+	
 
-    var previus_energy := energy
-    energy = mini(
-        energy + energy_per_hit, # TODO: energy_per_hit debe ser obtenido desde el projectile
-        max_energy
-    )
-    energy_changed.emit(energy)
+	var previus_energy := energy
+	energy = mini(
+		energy + energy_per_hit, # TODO: energy_per_hit debe ser obtenido desde el projectile
+		max_energy
+	)
+	energy_changed.emit(energy)
 
-    # evitar que se emita constantemente
-    if previus_energy < max_energy and energy >= max_energy:
-        shield_fully_charged.emit()
+	# shield overload
+	update_shield_visual()
 
-    create_impact_effect(projectile)
-    projectile.call_deferred('queue_free')
-    pass
+	# evitar que se emita constantemente
+	if previus_energy < max_energy and energy >= max_energy:
+		shield_fully_charged.emit()
+
+	create_impact_effect(projectile)
+	projectile.call_deferred('queue_free')
+	pass
 
 
 # impact effect
 func create_impact_effect(projectile: Area3D) -> void:
-    # Convertimos la posición del proyectil a coordenadas locales
-    var local_hit: Vector3 = to_local(projectile.global_position)
-    var direction := local_hit.normalized()
+	# Convertimos la posición del proyectil a coordenadas locales
+	var local_hit: Vector3 = to_local(projectile.global_position)
+	var direction := local_hit.normalized()
 
-    if direction.is_zero_approx():
-        direction = Vector3.FORWARD
+	if direction.is_zero_approx():
+		direction = Vector3.FORWARD
 
-    var ring := MeshInstance3D.new()
-    var torus := TorusMesh.new()
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
 
-    torus.inner_radius = 0.1
-    torus.outer_radius = 0.12
-    ring.mesh = torus
+	torus.inner_radius = 0.1
+	torus.outer_radius = 0.12
+	ring.mesh = torus
 
-    var material := StandardMaterial3D.new()
-    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    material.albedo_color = Color(0.5, 0.2, 1.0, 0.9)
-    material.emission_enabled = true
-    material.emission = Color(0.4, 0.1, 1.0)
-    material.emission_energy_multiplier = 3.0
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.albedo_color = Color(0.5, 0.2, 1.0, 0.9)
+	material.emission_enabled = true
+	material.emission = Color(0.4, 0.1, 1.0)
+	material.emission_energy_multiplier = 3.0
 
-    ring.material_override = material
+	ring.material_override = material
 
-    add_child(ring)
+	add_child(ring)
 
-    # Colocamos el anillo en la superficie de la esfera
-    ring.position = direction * shield_radius
+	# Colocamos el anillo en la superficie de la esfera
+	ring.position = direction * shield_radius
 
-    # La normal del TorusMesh apunta hacia Z
-    ring.quaternion = Quaternion(Vector3.UP, direction)
+	# La normal del TorusMesh apunta hacia Z
+	ring.quaternion = Quaternion(Vector3.UP, direction)
 
-    ring.scale = Vector3.ONE * 0.1
+	ring.scale = Vector3.ONE * 0.1
 
-    var tween := create_tween()
-    tween.set_parallel(true)
-    tween.tween_property(ring, "scale", Vector3.ONE * 1.5, impact_duration)
-    tween.tween_property(material, "albedo_color:a", 0.0, impact_duration)
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(ring, "scale", Vector3.ONE * 1.5, impact_duration)
+	tween.tween_property(material, "albedo_color:a", 0.0, impact_duration)
 
-    tween.chain().tween_callback(ring.queue_free)
+	tween.chain().tween_callback(ring.queue_free)
+
+
+# shield overload shader
+
+func update_shield_visual()->void:
+	var charge := energy/max_energy
+	shield_material.set_shader_parameter(
+		'overload',
+		charge
+	)
