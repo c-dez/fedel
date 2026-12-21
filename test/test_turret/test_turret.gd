@@ -8,7 +8,7 @@ extends Node3D
 
 func _ready() -> void:
 	timer.connect('timeout', _on_timer_timeout)
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func _on_timer_timeout():
