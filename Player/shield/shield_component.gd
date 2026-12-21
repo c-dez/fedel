@@ -10,28 +10,78 @@ var energy: int = 0
 
 var shield_active: bool = false
 
+@export_group('Impact effect')
+@export var shield_radius: float = 2.1
+@export var impact_duration: float = .3
+
 
 func _ready() -> void:
-	shield_area.connect('area_entered', _on_shield_area_enter)
+    shield_area.connect('area_entered', _on_shield_area_enter)
 
-	
+    
 func _process(_delta: float) -> void:
-	# crear tween
-	# print(shield_area.monitoring)
-	shield_active = Input.is_action_pressed('rmb')
-	shield_visual.visible = shield_active
-	shield_area.monitoring = shield_active
-	shield_area.monitorable = shield_active
+    # crear tween
+    # print(shield_area.monitoring)
+    shield_active = Input.is_action_pressed('rmb')
+    shield_visual.visible = shield_active
+    shield_area.monitoring = shield_active
+    shield_area.monitorable = shield_active
 
 
-func _on_shield_area_enter(proyectile: Area3D):
-	if shield_active == false:
-		return
+func _on_shield_area_enter(projectile: Area3D):
+    if shield_active == false:
+        return
 
-	energy = mini(
-		energy + energy_per_hit,
-		max_energy
-	)
-	energy_changed.emit(energy)
-	proyectile.call_deferred('queue_free')
-	pass
+    create_impact_effect(projectile)
+
+    energy = mini(
+        energy + energy_per_hit,
+        max_energy
+    )
+    energy_changed.emit(energy)
+    projectile.call_deferred('queue_free')
+    pass
+
+
+# impact effect
+func create_impact_effect(projectile: Area3D) -> void:
+    # Convertimos la posición del proyectil a coordenadas locales
+    var local_hit: Vector3 = to_local(projectile.global_position)
+    var direction := local_hit.normalized()
+
+    if direction.is_zero_approx():
+        direction = Vector3.FORWARD
+
+    var ring := MeshInstance3D.new()
+    var torus := TorusMesh.new()
+
+    torus.inner_radius = 0.1
+    torus.outer_radius = 0.12
+    ring.mesh = torus
+
+    var material := StandardMaterial3D.new()
+    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    material.albedo_color = Color(0.5, 0.2, 1.0, 0.9)
+    material.emission_enabled = true
+    material.emission = Color(0.4, 0.1, 1.0)
+    material.emission_energy_multiplier = 3.0
+
+    ring.material_override = material
+
+    add_child(ring)
+
+    # Colocamos el anillo en la superficie de la esfera
+    ring.position = direction * shield_radius
+
+    # La normal del TorusMesh apunta hacia Z
+    ring.quaternion = Quaternion(Vector3.UP, direction)
+
+    ring.scale = Vector3.ONE * 0.1
+
+    var tween := create_tween()
+    tween.set_parallel(true)
+    tween.tween_property(ring, "scale", Vector3.ONE * 1.5, impact_duration)
+    tween.tween_property(material, "albedo_color:a", 0.0, impact_duration)
+
+    tween.chain().tween_callback(ring.queue_free)
