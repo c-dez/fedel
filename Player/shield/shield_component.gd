@@ -1,6 +1,7 @@
 extends Node3D
 
 signal energy_changed(value: float)
+signal shield_fully_charged
 @export var max_energy: int = 100
 @export var energy_per_hit: int = 20
 
@@ -31,14 +32,20 @@ func _process(_delta: float) -> void:
 func _on_shield_area_enter(projectile: Area3D):
     if shield_active == false:
         return
+    
 
-    create_impact_effect(projectile)
-
+    var previus_energy := energy
     energy = mini(
-        energy + energy_per_hit,
+        energy + energy_per_hit, # TODO: energy_per_hit debe ser obtenido desde el projectile
         max_energy
     )
     energy_changed.emit(energy)
+
+    # evitar que se emita constantemente
+    if previus_energy < max_energy and energy >= max_energy:
+        shield_fully_charged.emit()
+
+    create_impact_effect(projectile)
     projectile.call_deferred('queue_free')
     pass
 
