@@ -1,0 +1,17 @@
+extends Node3D
+
+
+@onready var fireball:PackedScene = preload('res://fireball/fireball.tscn')
+@onready var timer = $Timer
+@onready var origin = $Origin
+
+
+func _ready() -> void:
+	timer.connect('timeout', _on_timer_timeout)
+func _process(delta: float) -> void:
+	pass
+
+func _on_timer_timeout():
+	timer.start()
+	var f = fireball.instantiate()
+	origin.add_child(f)

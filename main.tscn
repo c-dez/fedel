@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://13b1puvx8g06" path="res://water/v3/water.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bpplupp6kx8ye" path="res://Player/player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dhid15nxhsuop" path="res://test/test_turret/test_turret.tscn" id="3_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -364,4 +365,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 145.19
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 164.61078)
 
 [node name="Player" parent="." unique_id=873849799 instance=ExtResource("2_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.765408, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.765408, 0)
+
+[node name="TestTurret" parent="." unique_id=2106770395 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2170131, 1.1213756, 8.3658695)

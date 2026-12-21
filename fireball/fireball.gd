@@ -4,16 +4,19 @@ class_name FireBall extends Area3D
 @export var damage: int = 1
 var current_target = null
 func _ready() -> void:
-	# connect('area_entered', _on_area_entered)
+	connect('area_entered', _on_area_entered)
 	connect('body_entered',_on_body_entered)
 	top_level = true
 	# print('target', current_target)
 	pass
 
 
-# func _on_area_entered(area: Area3D) -> void:
+func _on_area_entered(area: Area3D) -> void:
+	# print(area.name)
+	# call_deferred('queue_free')
 
-# 	pass
+
+	pass
 
 func _on_body_entered(body:Node3D)->void:
 	if body.is_in_group('enemy'):
