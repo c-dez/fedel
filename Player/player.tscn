@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://c4p8oj350xpta" path="res://Player/camera/fp_camera/fp_camera.tscn" id="14_gu6f8"]
 [ext_resource type="Script" uid="uid://dkypcl4xburb6" path="res://Player/state_machine/request_attack.gd" id="14_lfmf2"]
 [ext_resource type="Script" uid="uid://dq63fxg712va8" path="res://Player/state_machine/states/jump.gd" id="15_dkpta"]
+[ext_resource type="Shader" uid="uid://cnoxnpa8epipd" path="res://Player/shield/shield.gdshader" id="15_lfmf2"]
+[ext_resource type="Script" uid="uid://dmkoppugfh340" path="res://Player/shield/shield_component.gd" id="16_b1ygp"]
 [ext_resource type="Script" uid="uid://dxp52ofg83x2l" path="res://Player/muzzle/muzzle.gd" id="16_lfmf2"]
 [ext_resource type="PackedScene" uid="uid://c3tbtkljm7qny" path="res://Player/target_component/target_component.tscn" id="16_pisgm"]
 
@@ -25,6 +27,21 @@ albedo_color = Color(1, 0.39215687, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_ktebk"]
 material = SubResource("StandardMaterial3D_latbv")
 size = Vector3(1, 1, 0.3310547)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gu6f8"]
+render_priority = 0
+shader = ExtResource("15_lfmf2")
+shader_parameter/shield_color = Color(0.35, 0.12, 1, 1)
+shader_parameter/opacity = 0.12
+shader_parameter/edge_intensity = 0.8
+shader_parameter/wave_speed = 8.0
+shader_parameter/wave_scale = 8.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+material = SubResource("ShaderMaterial_gu6f8")
+flip_faces = true
+radius = 2.0
+height = 4.0
 
 [node name="Player" type="CharacterBody3D" unique_id=873849799 groups=["player"]]
 collision_layer = 3
@@ -119,17 +136,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6901557, 0)
 script = ExtResource("14_dkpta")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1038032098]
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -125.0
-offset_top = -27.0
+offset_top = -54.0
 offset_right = 125.0
-offset_bottom = 27.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=831841388]
 layout_mode = 2
@@ -141,3 +157,10 @@ layout_mode = 2
 custom_minimum_size = Vector2(250, 20)
 layout_mode = 2
 step = 1.0
+
+[node name="ShieldVisual" type="MeshInstance3D" parent="." unique_id=1919223903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("SphereMesh_ktebk")
+
+[node name="ShieldComponent" type="Node" parent="." unique_id=1811066215]
+script = ExtResource("16_b1ygp")
