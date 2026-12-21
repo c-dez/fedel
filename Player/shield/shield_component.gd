@@ -1,20 +1,24 @@
 extends Node3D
 
+
+
 signal energy_changed(value: float)
 signal shield_fully_charged
+
+@export_group('Impact effect')
+## mismo radio que ShieldArea
+@export var shield_radius: float = 2.1
+@export var impact_duration: float = .3
+@export_group('shield energy')
 @export var max_energy: float = 100
 @export var energy_per_hit: float = 20
 
 var energy: float = 0
-@onready var shield_visual: MeshInstance3D = $ShieldVisual
-@onready var shield_area: Area3D = $ShieldArea
-@onready var shield_material:ShaderMaterial = $ShieldVisual.get_active_material(0) as ShaderMaterial
-
 var shield_active: bool = false
 
-@export_group('Impact effect')
-@export var shield_radius: float = 2.1
-@export var impact_duration: float = .3
+@onready var shield_visual: MeshInstance3D = $ShieldVisual
+@onready var shield_area: Area3D = $ShieldArea
+@onready var shield_material: ShaderMaterial = $ShieldVisual.get_active_material(0) as ShaderMaterial
 
 
 func _ready() -> void:
@@ -22,15 +26,13 @@ func _ready() -> void:
 
 	
 func _process(_delta: float) -> void:
-	# crear tween
-	# print(shield_area.monitoring)
 	shield_active = Input.is_action_pressed('rmb')
 	shield_visual.visible = shield_active
 	shield_area.monitoring = shield_active
 	shield_area.monitorable = shield_active
 
 
-func _on_shield_area_enter(projectile: Area3D):
+func _on_shield_area_enter(projectile: Area3D) -> void:
 	if shield_active == false:
 		return
 	
@@ -100,8 +102,8 @@ func create_impact_effect(projectile: Area3D) -> void:
 
 # shield overload shader
 
-func update_shield_visual()->void:
-	var charge := energy/max_energy
+func update_shield_visual() -> void:
+	var charge := energy / max_energy
 	shield_material.set_shader_parameter(
 		'overload',
 		charge
