@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://cq7i6ubesp0w6"]
 
-[ext_resource type="Script" uid="uid://b73raot4p7lfl" path="res://models/test.gd" id="1_dmbyd"]
-[ext_resource type="Texture2D" uid="uid://ccuglxw7y42t5" path="res://models/test_uv_paint_1.png" id="2_ief05"]
-[ext_resource type="Texture2D" uid="uid://bin3asycqqn84" path="res://models/test_myFace.png" id="3_gcxif"]
+[ext_resource type="Script" uid="uid://b73raot4p7lfl" path="res://models/model_test/test.gd" id="1_dmbyd"]
+[ext_resource type="Texture2D" uid="uid://ccuglxw7y42t5" path="res://models/model_test/test_uv_paint_1.png" id="2_ief05"]
+[ext_resource type="Texture2D" uid="uid://bin3asycqqn84" path="res://models/model_test/test_myFace.png" id="3_gcxif"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cmo2x"]
 resource_name = "body_mat"

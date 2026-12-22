@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccuglxw7y42t5"
-path.s3tc="res://.godot/imported/test_uv_paint_1.png-7de32b7e6eda4d8a44b6608351453369.s3tc.ctex"
+uid="uid://bin3asycqqn84"
+path.s3tc="res://.godot/imported/test_myFace.png-8c4f86522085c4bc4c22124106a4489b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "8844b8217f4dd5d17bf4f00f11a2b35e"
+"md5": "ddc95d21006cb0c60cc3a63391b9eaa0"
 }
 
 [deps]
 
-source_file="res://models/test_uv_paint_1.png"
-dest_files=["res://.godot/imported/test_uv_paint_1.png-7de32b7e6eda4d8a44b6608351453369.s3tc.ctex"]
+source_file="res://models/model_test/test_myFace.png"
+dest_files=["res://.godot/imported/test_myFace.png-8c4f86522085c4bc4c22124106a4489b.s3tc.ctex"]
 
 [params]
 
