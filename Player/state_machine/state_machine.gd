@@ -27,35 +27,12 @@ var shield_state = SHIELD_STATE.normal
 
 func _ready() -> void:
 	super._ready()
-	# _add_attakcs_states_to_states_dic()
-
-	# shield.connect('shield_fully_charged', _on_shield_fully_charged)
 
 
 func _process(_delta: float) -> void:
 	super._process(_delta)
 
 	state_label()
-
-## deprecated
-# func _add_attakcs_states_to_states_dic() -> void:
-# 	## Nodo solo usado para organizar
-# 	var normal_attacks_states_node: Node = get_node('NormalAttacksStates')
-# 	var heavy_attacks_states_node: Node = get_node('HeavyAttacksStates')
-
-# 	for child in normal_attacks_states_node.get_children():
-# 		if child is NormalAttackState:
-# 			child.sm = self
-# 			child.change_state_to.connect(on_state_change)
-
-# 			states[child.name.to_lower()] = child
-
-# 	for child in heavy_attacks_states_node.get_children():
-# 		if child is HeavyAttackState:
-# 			child.sm = self
-# 			child.change_state_to.connect(on_state_change)
-
-# 			states[child.name.to_lower()] = child
 
 
 func reset_attack_index() -> void:
@@ -93,5 +70,3 @@ func combo_label(string: String) -> void:
 	)
 
 
-# func _on_shield_fully_charged() -> void:
-# 	shield_state = SHIELD_STATE.overcharge
