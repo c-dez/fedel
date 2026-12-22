@@ -1,33 +1,41 @@
 extends Node
 
 
-## solicita ataque State
-var request_next_normal_attack: bool = false
-var request_next_heavy_attack: bool = false
-
 # rock trow
-@export var rock_attack_cost:float = 20
+@export var rock_attack_cost: float = 20
 
 
 @onready var sm: PlayerStateMachine = get_parent()
 @onready var muzzle: Node3D = owner.get_node('Muzzle')
-
-@onready var shield_component :Node3D = owner.get_node('ShieldComponent')
-
-
 @onready var fireball: PackedScene = preload('res://fireball/fireball.tscn')
+@onready var shield_component: Node3D = owner.get_node('ShieldComponent')
+
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed('lmb'):
-		var f: FireBall = fireball.instantiate()
+		try_shoot_attack()
 
-		muzzle.add_child(f)
 	if Input.is_action_just_pressed('rmb'):
 		try_rock_attack()
 
+func try_shoot_attack() -> void:
+		if sm.shield_state == sm.SHIELD_STATE.overcharge:
+			shoot_triple_attack()
+		if sm.shield_state == sm.SHIELD_STATE.normal:
+			shoot_attack()
+	
 
+func shoot_attack() -> void:
+		var f: FireBall = fireball.instantiate()
 
-func try_rock_attack()->void:
+		muzzle.add_child(f)
+	
+	
+func shoot_triple_attack() -> void:
+	print('request attack shoot_triple_attack')
+
+	
+func try_rock_attack() -> void:
 	if sm.shield_state != sm.SHIELD_STATE.overcharge:
 		return
 
@@ -37,7 +45,7 @@ func try_rock_attack()->void:
 	rock_attack()
 
 
-func rock_attack()->void:
+func rock_attack() -> void:
 	shield_component.charge -= rock_attack_cost
-	print('roca')
+	print('shield control rock attack')
 	pass
