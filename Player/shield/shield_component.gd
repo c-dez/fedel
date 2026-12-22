@@ -30,7 +30,6 @@ func _ready() -> void:
 
 	
 func _process(_delta: float) -> void:
-
 	shield_visual.visible = shield_active
 	shield_area.monitoring = shield_active
 	shield_area.monitorable = shield_active
@@ -52,12 +51,18 @@ func update_overcharge(delta: float) -> void:
 		end_overcharge()
 	
 
-func end_overcharge()->void:
+func end_overcharge() -> void:
 	if sm.shield_state != sm.SHIELD_STATE.overcharge:
 		return
 
 	charge = 0.0
 	sm.shield_state = sm.SHIELD_STATE.normal
+	create_overcharge_explosion()
+	
+
+func create_overcharge_explosion() -> void:
+	print('shield component create_overcharge_explosion() ')
+
 	
 func activate_shield() -> void:
 	if sm.shield_state == sm.SHIELD_STATE.normal:
