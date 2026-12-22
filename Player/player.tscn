@@ -138,10 +138,10 @@ unique_name_in_owner = true
 [node name="FPCamera" parent="." unique_id=381484630 instance=ExtResource("14_gu6f8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4421854, 0)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=733361650]
+[node name="PlayerUI" type="CanvasLayer" parent="." unique_id=733361650]
 script = ExtResource("14_dkpta")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1038032098]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerUI" unique_id=1038032098]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -153,22 +153,25 @@ offset_right = 125.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=831841388]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerUI/MarginContainer" unique_id=831841388]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1148164501]
+[node name="PowerLabel" type="Label" parent="PlayerUI/MarginContainer/VBoxContainer" unique_id=1148164501]
 layout_mode = 2
+horizontal_alignment = 1
 
-[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1915052571]
+[node name="ProgressBar" type="ProgressBar" parent="PlayerUI/MarginContainer/VBoxContainer" unique_id=1915052571]
 custom_minimum_size = Vector2(250, 20)
 layout_mode = 2
 step = 1.0
+show_percentage = false
 
 [node name="ShieldComponent" type="Node3D" parent="." unique_id=768481844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("16_b1ygp")
 
 [node name="ShieldVisual" type="MeshInstance3D" parent="ShieldComponent" unique_id=1919223903]
+visible = false
 mesh = SubResource("SphereMesh_ktebk")
 
 [node name="ShieldArea" type="Area3D" parent="ShieldComponent" unique_id=157464475]
