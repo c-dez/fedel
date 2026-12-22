@@ -8,15 +8,18 @@ extends CanvasLayer
 func _ready() -> void:
 	owner.get_node('ShieldComponent').connect('energy_changed', update_power)
 	power_bar.max_value = max_charge
+	power_label.text = str(0)
 
 
 	
 func update_power(value: int) -> void:
 	power_bar.value = clampi(value, 0, int(max_charge))
-	power_label.text = str(int(power_bar.value))
+	power_label.text = str(roundi(power_bar.value))
 	if power_bar.value < 100:
 		power_bar.modulate = Color.WHITE
+		power_label.modulate = Color.WHITE
 	elif power_bar.value < 150.:
 		power_bar.modulate = Color.ORANGE
+		power_label.modulate = Color.ORANGE
 
 	# print(power_bar.value)
