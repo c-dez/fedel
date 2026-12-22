@@ -1,24 +1,26 @@
 extends Node3D
 
 
-
 signal energy_changed(value: float)
-signal shield_fully_charged
+# signal shield_fully_charged
 
 @export_group('Impact effect')
 ## mismo radio que ShieldArea
 @export var shield_radius: float = 2.1
 @export var impact_duration: float = .3
-@export_group('shield energy')
-@export var max_energy: float = 100
-@export var energy_per_hit: float = 20
+@export_group('shield charge')
+@export var max_charge: float = 150
+@export var overcharge_threshold: float = 100
+@export var charge_per_hit: float = 20
 
-var energy: float = 0
+var charge: float = 0
 var shield_active: bool = false
 
 @onready var shield_visual: MeshInstance3D = $ShieldVisual
 @onready var shield_area: Area3D = $ShieldArea
 @onready var shield_material: ShaderMaterial = $ShieldVisual.get_active_material(0) as ShaderMaterial
+
+@onready var sm: PlayerStateMachine = owner.get_node('StateMachine')
 
 
 func _ready() -> void:
@@ -26,10 +28,32 @@ func _ready() -> void:
 
 	
 func _process(_delta: float) -> void:
-	shield_active = Input.is_action_pressed('rmb')
+	# shield_active = Input.is_action_pressed('rmb')
+	if Input.is_action_pressed('e'):
+		activate_shield_overcharge()
+
+	activate_shield()
+
 	shield_visual.visible = shield_active
 	shield_area.monitoring = shield_active
 	shield_area.monitorable = shield_active
+
+	
+func activate_shield() -> void:
+	if sm.shield_state == sm.SHIELD_STATE.normal:
+		shield_active = Input.is_action_pressed('rmb')
+	elif sm.shield_state == sm.SHIELD_STATE.overcharge:
+		shield_active = true
+	
+
+func activate_shield_overcharge() -> void:
+	if sm.shield_state != sm.SHIELD_STATE.normal:
+		return
+
+	if charge < overcharge_threshold:
+		return
+
+	sm.shield_state = sm.SHIELD_STATE.overcharge
 
 
 func _on_shield_area_enter(projectile: Area3D) -> void:
@@ -37,22 +61,27 @@ func _on_shield_area_enter(projectile: Area3D) -> void:
 		return
 	
 
-	var previus_energy := energy
-	energy = minf(
-		energy + energy_per_hit, # TODO: energy_per_hit debe ser obtenido desde el projectile
-		max_energy
+	charge = minf(
+		charge + charge_per_hit, # TODO: charge_per_hit debe ser obtenido desde el projectile
+		max_charge
 	)
-	energy_changed.emit(energy)
+	energy_changed.emit(charge)
 
 	# shield overload
 	update_shield_visual()
 
 	# evitar que se emita constantemente
-	if previus_energy < max_energy and energy >= max_energy:
-		shield_fully_charged.emit()
+	# var previus_energy := charge
+	# if previus_energy < max_charge and charge >= max_charge:
+	# 	shield_fully_charged.emit()
 
 	create_impact_effect(projectile)
 	projectile.call_deferred('queue_free')
+
+	# shatter shield
+	if charge >= max_charge:
+		# shatter_shield()
+		pass
 	pass
 
 
@@ -103,8 +132,10 @@ func create_impact_effect(projectile: Area3D) -> void:
 # shield overload shader
 
 func update_shield_visual() -> void:
-	var charge := energy / max_energy
+	var _charge := charge / max_charge
 	shield_material.set_shader_parameter(
 		'overload',
-		charge
+		_charge
 	)
+
+#-------

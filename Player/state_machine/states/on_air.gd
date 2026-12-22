@@ -23,7 +23,7 @@ func process(delta: float) -> void:
 
 
 func physics_process(delta: float) -> void:
-	if sm.shield_charge == sm.SHIELD_CHARGE.overcharge:
+	if sm.shield_state == sm.SHIELD_STATE.overcharge:
 		if Input.is_action_pressed("space"):
 			var levitation_speed := 3.0
 

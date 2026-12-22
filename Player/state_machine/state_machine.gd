@@ -18,18 +18,18 @@ var heavy_attack_index: int = 0
 @onready var shield: Node3D = player.get_node('ShieldComponent')
 
 # power stances
-enum SHIELD_CHARGE {
+enum SHIELD_STATE {
 	normal,
 	overcharge
 }
-var shield_charge = SHIELD_CHARGE.normal
+var shield_state = SHIELD_STATE.normal
 
 
 func _ready() -> void:
 	super._ready()
 	# _add_attakcs_states_to_states_dic()
 
-	shield.connect('shield_fully_charged', _on_shield_fully_charged)
+	# shield.connect('shield_fully_charged', _on_shield_fully_charged)
 
 
 func _process(_delta: float) -> void:
@@ -93,5 +93,5 @@ func combo_label(string: String) -> void:
 	)
 
 
-func _on_shield_fully_charged() -> void:
-	shield_charge = SHIELD_CHARGE.overcharge
+# func _on_shield_fully_charged() -> void:
+# 	shield_state = SHIELD_STATE.overcharge
