@@ -10,3 +10,4 @@ func _process(_delta: float) -> void:
 		shield_component.activate_shield_overcharge()
 
 	shield_component.activate_shield()
+

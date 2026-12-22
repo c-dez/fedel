@@ -47,5 +47,5 @@ func try_rock_attack() -> void:
 
 func rock_attack() -> void:
 	shield_component.charge -= rock_attack_cost
-	print('shield control rock attack')
+	print('request attack rock attack')
 	pass
