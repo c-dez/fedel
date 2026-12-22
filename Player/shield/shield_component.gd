@@ -12,6 +12,8 @@ signal energy_changed(value: float)
 @export var max_charge: float = 150
 @export var overcharge_threshold: float = 100
 @export var charge_per_hit: float = 20
+@export_category('shield decay')
+@export var overcharge_drain: float = 5.0
 
 var charge: float = 0
 var shield_active: bool = false
@@ -28,16 +30,34 @@ func _ready() -> void:
 
 	
 func _process(_delta: float) -> void:
-	# shield_active = Input.is_action_pressed('rmb')
-	if Input.is_action_pressed('e'):
-		activate_shield_overcharge()
-
-	activate_shield()
 
 	shield_visual.visible = shield_active
 	shield_area.monitoring = shield_active
 	shield_area.monitorable = shield_active
 
+	
+func _physics_process(delta: float) -> void:
+	update_overcharge(delta)
+
+	
+func update_overcharge(delta: float) -> void:
+	if sm.shield_state != sm.SHIELD_STATE.overcharge:
+		return
+
+	charge -= overcharge_drain * delta
+	# charge = maxf(charge, 0.0)
+	energy_changed.emit(charge)
+
+	if charge <= 0.0:
+		end_overcharge()
+	
+
+func end_overcharge()->void:
+	if sm.shield_state != sm.SHIELD_STATE.overcharge:
+		return
+
+	charge = 0.0
+	sm.shield_state = sm.SHIELD_STATE.normal
 	
 func activate_shield() -> void:
 	if sm.shield_state == sm.SHIELD_STATE.normal:

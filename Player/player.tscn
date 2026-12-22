@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://mihungoqau0c" path="res://Player/state_machine/state_machine.gd" id="6_apopc"]
 [ext_resource type="Script" uid="uid://dcibmacockb42" path="res://Player/state_machine/states/idle.gd" id="7_00tjw"]
 [ext_resource type="Script" uid="uid://cr1d3xs3f11l7" path="res://Player/state_machine/states/move.gd" id="8_00tjw"]
+[ext_resource type="Script" uid="uid://dpb4d286x1k1m" path="res://Player/state_machine/states/shield_control.gd" id="10_pisgm"]
 [ext_resource type="Script" uid="uid://n6gjy27jfg4w" path="res://Player/state_machine/states/recovery.gd" id="11_apopc"]
 [ext_resource type="Script" uid="uid://fy8ptwo2glma" path="res://Player/state_machine/states/dodge.gd" id="12_5htga"]
 [ext_resource type="Script" uid="uid://ce01rpse07v35" path="res://Player/state_machine/states/on_air.gd" id="12_lfmf2"]
@@ -123,6 +124,9 @@ metadata/_custom_type_script = "uid://bjhk7q5skhk76"
 [node name="RequestAttack" type="Node" parent="StateMachine" unique_id=923023751]
 script = ExtResource("14_lfmf2")
 
+[node name="ShieldControl" type="Node" parent="StateMachine" unique_id=2047035209]
+script = ExtResource("10_pisgm")
+
 [node name="OnAir" type="Node" parent="StateMachine" unique_id=434966521]
 script = ExtResource("12_lfmf2")
 metadata/_custom_type_script = "uid://bjhk7q5skhk76"
@@ -172,6 +176,7 @@ visible = false
 mesh = SubResource("SphereMesh_ktebk")
 
 [node name="ShieldArea" type="Area3D" parent="ShieldComponent" unique_id=157464475]
+visible = false
 collision_layer = 8
 collision_mask = 16
 
