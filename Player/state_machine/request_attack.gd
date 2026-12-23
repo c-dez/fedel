@@ -26,7 +26,7 @@ func try_shoot_attack() -> void:
 	
 
 func shoot_attack() -> void:
-		var f: FireBall = fireball.instantiate()
+		var f: Projectile = fireball.instantiate()
 
 		muzzle.add_child(f)
 	

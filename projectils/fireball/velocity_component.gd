@@ -1,7 +1,8 @@
 extends Node
+class_name ProjectileVelocityComponent
 
 
-@export var parent: Area3D
+var parent: Area3D = owner
 
 @export var speed: float = 50
 var current_gravity: float = 0.0

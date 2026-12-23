@@ -1,4 +1,4 @@
-class_name FireBall extends Area3D
+class_name Projectile extends Area3D
 
 
 @export var damage: int = 1
