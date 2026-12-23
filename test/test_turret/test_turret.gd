@@ -1,7 +1,7 @@
 extends Node3D
 
 
-@onready var fireball:PackedScene = preload('res://projectils/fireball/fireball.tscn')
+@onready var fireball:PackedScene = preload('res://projectiles/fireball/fireball.tscn')
 @onready var timer = $Timer
 @onready var origin = $Origin
 

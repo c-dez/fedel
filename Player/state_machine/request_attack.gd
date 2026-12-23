@@ -7,7 +7,7 @@ extends Node
 
 @onready var sm: PlayerStateMachine = get_parent()
 @onready var muzzle: Node3D = owner.get_node('Muzzle')
-@onready var fireball: PackedScene = preload('res://projectils/fireball/fireball.tscn')
+@onready var fireball: PackedScene = preload('res://projectiles/fireball/fireball.tscn')
 @onready var shield_component: Node3D = owner.get_node('ShieldComponent')
 
 

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://df457ndgxctxy"]
+
+[ext_resource type="Script" uid="uid://d118lyokjcd2t" path="res://projectiles/fireball/projectil.gd" id="1_wqcx7"]
+[ext_resource type="Script" uid="uid://c7js66w4h0arf" path="res://projectiles/fireball/velocity_component.gd" id="2_k7hc6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktebk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrt0g"]
+
+[node name="RockProjectile" type="Area3D" unique_id=1446056993]
+script = ExtResource("1_wqcx7")
+metadata/_custom_type_script = "uid://d118lyokjcd2t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=496546647]
+mesh = SubResource("BoxMesh_ktebk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1599283381]
+shape = SubResource("BoxShape3D_xrt0g")
+
+[node name="ProjectileVelocityComponent" type="Node" parent="." unique_id=537024811]
+script = ExtResource("2_k7hc6")
+metadata/_custom_type_script = "uid://c7js66w4h0arf"
