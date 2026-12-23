@@ -27,6 +27,7 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://Player/": "green",
 "res://Player/camera/v1/": "red",
+"res://components/": "blue",
 "res://projectiles/": "pink"
 }
 

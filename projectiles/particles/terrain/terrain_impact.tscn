@@ -12,14 +12,18 @@ initial_velocity_max = 5.0
 scale_min = 0.04
 scale_max = 0.19999999
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_idhfs"]
+albedo_color = Color(0.13071978, 0.56064117, 0.4859532, 1)
+
 [sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+material = SubResource("StandardMaterial3D_idhfs")
 
 [node name="TerrainImpact" type="Node3D" unique_id=1873220639]
 script = ExtResource("1_idhfs")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1058464634]
 emitting = false
-lifetime = 0.3
+lifetime = 0.2
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_latbv")

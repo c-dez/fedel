@@ -3,11 +3,16 @@ class_name Player
 
 
 @export_category('camera_sens')
-@export var mouse_sens:float = .2
+@export var mouse_sens: float = .2
 @export_category('jump')
 @export var jump_height: float = 2.0
 @export var jump_time_to_peak: float = 0.5
 @export var jump_time_to_descend: float = 0.3
+
+@export_category('Health')
+@export var max_health:int = 100
+
+
 # gravity fields
 var _jump_velocity: float
 var _jump_gravity: float
@@ -15,6 +20,7 @@ var _jump_fall_gravity: float
 
 @onready var camera = get_node('FPCamera')
 @onready var skin: Node3D = %Skin
+@onready var health: Health = $Health
 
 
 func _ready() -> void:

@@ -63,14 +63,21 @@ func launch(
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group('enemy'):
 		print('body entered: ', body.name)
+		spawn_terrain_impact()
+
+		queue_free()
 
 	if body.is_in_group('player'):
-		print('player hit')
+		# print('player hit')
+		body.health.take_damage(damage)
+		spawn_terrain_impact()
+		queue_free()
+
 
 	if body.is_in_group('terrain'):
 		spawn_terrain_impact()
+		spawn_wave_impact()
 		queue_free()
-		return
 
 
 func spawn_terrain_impact() -> void:
@@ -78,6 +85,8 @@ func spawn_terrain_impact() -> void:
 	get_tree().current_scene.add_child(impact)
 	impact.global_position = global_position
 
+
+func spawn_wave_impact()->void:
 	var wave:Node3D = IMPACT_WAVE.instantiate()
 	get_tree().current_scene.add_child(wave)
 	wave.global_position = global_position
@@ -86,6 +95,9 @@ func spawn_terrain_impact() -> void:
 func _on_area_entered(area: Area3D):
 	if area.is_in_group('enemy'):
 		print('area entered: ', area.name)
+
+	spawn_terrain_impact()
+
 	pass
 
 func _on_lifetime_timeout():

@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dxp52ofg83x2l" path="res://Player/muzzle/muzzle.gd" id="16_lfmf2"]
 [ext_resource type="PackedScene" uid="uid://c3tbtkljm7qny" path="res://Player/target_component/target_component.tscn" id="16_pisgm"]
 [ext_resource type="Script" uid="uid://gvlbpthllfqc" path="res://Player/overcharge_rig/overcharge_rig.gd" id="18_b1ygp"]
+[ext_resource type="Script" uid="uid://chujfaxkmp1qp" path="res://components/health/health.gd" id="19_o28un"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvfyp"]
 
@@ -253,3 +254,7 @@ mesh = SubResource("SphereMesh_3b5d0")
 [node name="R_Muzzle" type="Marker3D" parent="OverchargeRig/RightRock" unique_id=549116037]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6608887)
+
+[node name="Health" type="Node" parent="." unique_id=1846785176]
+script = ExtResource("19_o28un")
+metadata/_custom_type_script = "uid://chujfaxkmp1qp"
