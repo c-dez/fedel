@@ -20,7 +20,6 @@ mesh = SubResource("BoxMesh_ktebk")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1879526385]
 shape = SubResource("BoxShape3D_gc2ye")
 
-[node name="ProjectilVelocityComponent" type="Node" parent="." unique_id=1733170527 node_paths=PackedStringArray("parent")]
+[node name="ProjectilVelocityComponent" type="Node" parent="." unique_id=1733170527]
 script = ExtResource("2_s6qk6")
-parent = NodePath("..")
 speed = 25.0

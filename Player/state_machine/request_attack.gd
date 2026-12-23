@@ -10,6 +10,8 @@ extends Node
 @onready var fireball: PackedScene = preload('res://projectiles/fireball/fireball.tscn')
 @onready var shield_component: Node3D = owner.get_node('ShieldComponent')
 
+@onready var base: PackedScene = preload('res://projectiles/base_projectile/base_projectile.tscn')
+
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed('lmb'):
@@ -26,9 +28,13 @@ func try_shoot_attack() -> void:
 	
 
 func shoot_attack() -> void:
-		var f: Projectile = fireball.instantiate()
+		# var f: Projectile = fireball.instantiate()
+		var f: BaseProjectile = base.instantiate()
+		
+		f.collision_layer = 16
 
 		muzzle.add_child(f)
+		f.launch(-muzzle.global_transform.basis.z)
 	
 	
 func shoot_triple_attack() -> void:
@@ -48,4 +54,14 @@ func try_rock_attack() -> void:
 func rock_attack() -> void:
 	shield_component.charge -= rock_attack_cost
 	print('request attack rock attack')
+
+	var l: BaseProjectile = base.instantiate()
+	var r: BaseProjectile = base.instantiate()
+	l.collision_layer = 16
+	r.collision_layer = 16
+
+	%L_Muzzle.add_child(l)
+	%R_Muzzle.add_child(r)
+	l.launch(-%L_Muzzle.global_transform.basis.z)
+	r.launch(-%R_Muzzle.global_transform.basis.z)
 	pass

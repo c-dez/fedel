@@ -15,7 +15,7 @@ extends Node3D
 @onready var left_mesh:MeshInstance3D = $LeftRock/Mesh
 @onready var right_mesh:MeshInstance3D = $RightRock/Mesh
 
-
+@onready var camera :Camera3D = owner.get_node('FPCamera')
 var floating := false
 var float_time := 0.0
 
@@ -37,6 +37,10 @@ func _process(delta: float) -> void:
 
 	left_mesh.rotate_y(rotation_speed * delta)
 	right_mesh.rotate_y(-rotation_speed * delta)
+
+	# rotate muzzles vertical
+	left_rock.rotation.x = camera.rotation.x
+	right_rock.rotation.x = camera.rotation.x
 
 
 

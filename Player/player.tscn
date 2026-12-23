@@ -53,8 +53,6 @@ radius = 2.1
 
 [sub_resource type="SphereMesh" id="SphereMesh_latbv"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_latbv"]
-
 [sub_resource type="SphereMesh" id="SphereMesh_3b5d0"]
 
 [node name="Player" type="CharacterBody3D" unique_id=873849799 groups=["player"]]
@@ -185,7 +183,7 @@ mesh = SubResource("SphereMesh_ktebk")
 [node name="ShieldArea" type="Area3D" parent="ShieldComponent" unique_id=157464475]
 visible = false
 collision_layer = 8
-collision_mask = 16
+collision_mask = 32
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ShieldComponent/ShieldArea" unique_id=1460598998]
 shape = SubResource("SphereShape3D_ktebk")
@@ -198,21 +196,15 @@ script = ExtResource("18_b1ygp")
 [node name="Mesh" type="MeshInstance3D" parent="OverchargeRig/LeftRock" unique_id=356107965]
 mesh = SubResource("SphereMesh_latbv")
 
-[node name="Muzzle" type="Marker3D" parent="OverchargeRig/LeftRock" unique_id=413290883]
+[node name="L_Muzzle" type="Marker3D" parent="OverchargeRig/LeftRock" unique_id=413290883]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6608887)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OverchargeRig/LeftRock/Muzzle" unique_id=854917958]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4654541)
-mesh = SubResource("BoxMesh_latbv")
 
 [node name="RightRock" type="Node3D" parent="OverchargeRig" unique_id=979469411]
 
 [node name="Mesh" type="MeshInstance3D" parent="OverchargeRig/RightRock" unique_id=1315287492]
 mesh = SubResource("SphereMesh_3b5d0")
 
-[node name="Muzzle" type="Marker3D" parent="OverchargeRig/RightRock" unique_id=549116037]
+[node name="R_Muzzle" type="Marker3D" parent="OverchargeRig/RightRock" unique_id=549116037]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6608887)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OverchargeRig/RightRock/Muzzle" unique_id=903836368]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4654541)
-mesh = SubResource("BoxMesh_latbv")

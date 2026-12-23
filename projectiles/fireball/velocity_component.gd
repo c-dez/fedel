@@ -2,7 +2,7 @@ extends Node
 class_name ProjectileVelocityComponent
 
 
-var parent: Area3D = owner
+var parent: Area3D = get_parent()
 
 @export var speed: float = 50
 var current_gravity: float = 0.0
@@ -21,7 +21,7 @@ var end_pos: Vector3
 
 func _ready() -> void:
 	await get_tree().physics_frame
-	parent.rotation.z = randi_range(-90, 90)
+	# parent.rotation.z = randi_range(-90, 90)
 	start_pos = parent.global_position
 	direction = - parent.transform.basis.z
 	previous_position = parent.global_position

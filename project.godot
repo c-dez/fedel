@@ -24,7 +24,8 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://Player/": "green",
-"res://Player/camera/v1/": "red"
+"res://Player/camera/v1/": "red",
+"res://projectiles/": "pink"
 }
 
 [global_group]
@@ -107,9 +108,11 @@ q={
 [layer_names]
 
 3d_physics/layer_1="terrain"
+3d_physics/layer_2="player"
 3d_physics/layer_3="enemies"
 3d_physics/layer_4="shields"
-3d_physics/layer_5="proyectiles"
+3d_physics/layer_5="player attacks"
+3d_physics/layer_6="enemy attacks"
 
 [physics]
 
