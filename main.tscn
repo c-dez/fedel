@@ -38,13 +38,13 @@ transform = Transform3D(0.9970335, 0.019068055, -0.07457011, -0.010065762, 0.992
 light_color = Color(0.7882353, 0.22352941, 0.19215687, 1)
 shadow_enabled = true
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=1970355650]
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1970355650 groups=["terrain"]]
 use_collision = true
 size = Vector3(1000, 1, 1000)
 material = SubResource("StandardMaterial3D_ktebk")
 metadata/_edit_lock_ = true
 
-[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1550364199]
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1550364199 groups=["terrain"]]
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=340019559]

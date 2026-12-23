@@ -62,8 +62,12 @@ func launch(
 func _on_body_entered(body:Node3D) -> void:
 	if body.is_in_group('enemy'):
 		print('body entered: ', body.name)
-	elif body.is_in_group('player'):
+
+	if body.is_in_group('player'):
 		print('player hit')
+
+	if body.is_in_group('terrain'):
+		pass
 	pass
 
 
