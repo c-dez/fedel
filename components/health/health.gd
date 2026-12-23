@@ -12,6 +12,8 @@ func _ready() -> void:
     current_health = max_health
     health_changed.emit(current_health, max_health)
 
+    died.connect(_on_died)
+
 
 func take_damage(ammount:int)->void:
     current_health = maxi(current_health - ammount, 0)
@@ -23,3 +25,5 @@ func take_damage(ammount:int)->void:
         died.emit()
 
 
+func _on_died()->void:
+    print(owner.name, ' died')

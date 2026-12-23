@@ -23,4 +23,5 @@ func _on_timer_timeout():
 	var f :BaseProjectile= base.instantiate()
 	origin.add_child(f)
 	f.speed = 20
+	f.damage = 1
 	f.launch(-origin.global_transform.basis.z)

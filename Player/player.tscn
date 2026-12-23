@@ -16,6 +16,7 @@
 [ext_resource type="Shader" uid="uid://cnoxnpa8epipd" path="res://Player/shield/shield.gdshader" id="15_lfmf2"]
 [ext_resource type="Script" uid="uid://dmkoppugfh340" path="res://Player/shield/shield_component.gd" id="16_b1ygp"]
 [ext_resource type="Script" uid="uid://dxp52ofg83x2l" path="res://Player/muzzle/muzzle.gd" id="16_lfmf2"]
+[ext_resource type="Script" uid="uid://dptcuv61pw7d1" path="res://Player/ui/health_ui.gd" id="16_n471f"]
 [ext_resource type="PackedScene" uid="uid://c3tbtkljm7qny" path="res://Player/target_component/target_component.tscn" id="16_pisgm"]
 [ext_resource type="Script" uid="uid://gvlbpthllfqc" path="res://Player/overcharge_rig/overcharge_rig.gd" id="18_b1ygp"]
 [ext_resource type="Script" uid="uid://chujfaxkmp1qp" path="res://components/health/health.gd" id="19_o28un"]
@@ -217,6 +218,23 @@ offset_left = 4.0
 offset_top = -1.0
 offset_right = 12.0
 offset_bottom = 1.0
+
+[node name="Health" type="Control" parent="PlayerUI" unique_id=548648376]
+layout_mode = 3
+anchor_left = 0.36400002
+anchor_top = 0.79600006
+anchor_right = 0.41300002
+anchor_bottom = 0.84400004
+grow_vertical = 0
+script = ExtResource("16_n471f")
+
+[node name="HealthLabel" type="Label" parent="PlayerUI/Health" unique_id=187617366]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 81.0
+theme_override_font_sizes/font_size = 28
+text = "100
+"
 
 [node name="ShieldComponent" type="Node3D" parent="." unique_id=768481844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
