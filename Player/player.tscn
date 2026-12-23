@@ -140,7 +140,8 @@ script = ExtResource("16_lfmf2")
 unique_name_in_owner = true
 
 [node name="FPCamera" parent="." unique_id=381484630 instance=ExtResource("14_gu6f8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4421854, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
+normal_camera_position = Vector3(0, 4.08, 0)
 
 [node name="PlayerUI" type="CanvasLayer" parent="." unique_id=733361650]
 script = ExtResource("14_dkpta")
