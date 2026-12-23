@@ -19,7 +19,7 @@ func _ready() -> void:
 	var center := get_viewport().get_visible_rect().size / 2.0
 	get_viewport().warp_mouse(center)
 
-	# muzzle.top_level = true
+	player.get_node('StateMachine').connect('shield_state_changed', _on_shield_state_changed)	
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -65,3 +65,8 @@ func rotate_camera(x: float, y: float, sensitivity: float) -> void:
 		min_rad,
 		max_rad
 	)
+
+
+func _on_shield_state_changed(_shield_state:int)->void:
+	print('fp_camera _on_shield_state_changed')
+	pass

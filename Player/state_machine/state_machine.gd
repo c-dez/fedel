@@ -3,6 +3,7 @@ class_name PlayerStateMachine
 
 ## StateMachine de Player
 
+signal shield_state_changed
 
 var is_attacking: bool = false
 var request_next_normal_attack: bool = false
@@ -34,7 +35,12 @@ func _process(_delta: float) -> void:
 
 	state_label()
 
+## cambia el state y emite signal shield_state_changed
+func change_shield_state(value: SHIELD_STATE = SHIELD_STATE.normal) -> void:
+	shield_state = value
+	shield_state_changed.emit(value)
 
+	
 func reset_attack_index() -> void:
 	normal_attack_index = 0
 	heavy_attack_index = 0
@@ -68,5 +74,3 @@ func combo_label(string: String) -> void:
 		'ATTACK STRING \n',
 		array
 	)
-
-

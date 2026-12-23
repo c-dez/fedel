@@ -56,7 +56,8 @@ func end_overcharge() -> void:
 		return
 
 	charge = 0.0
-	sm.shield_state = sm.SHIELD_STATE.normal
+	# sm.shield_state = sm.SHIELD_STATE.normal
+	sm.change_shield_state(sm.SHIELD_STATE.normal)
 	create_overcharge_explosion()
 	
 
@@ -78,7 +79,8 @@ func activate_shield_overcharge() -> void:
 	if charge < overcharge_threshold:
 		return
 
-	sm.shield_state = sm.SHIELD_STATE.overcharge
+	sm.change_shield_state(sm.SHIELD_STATE.overcharge)
+	# sm.shield_state = sm.SHIELD_STATE.overcharge
 
 
 func _on_shield_area_enter(projectile: Area3D) -> void:
