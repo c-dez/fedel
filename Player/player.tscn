@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dxp52ofg83x2l" path="res://Player/muzzle/muzzle.gd" id="16_lfmf2"]
 [ext_resource type="Script" uid="uid://dptcuv61pw7d1" path="res://Player/ui/health_ui.gd" id="16_n471f"]
 [ext_resource type="PackedScene" uid="uid://c3tbtkljm7qny" path="res://Player/target_component/target_component.tscn" id="16_pisgm"]
+[ext_resource type="Script" uid="uid://cp6ivpxea2sr0" path="res://Player/ui/damage_flash.gd" id="17_7emwf"]
 [ext_resource type="Script" uid="uid://gvlbpthllfqc" path="res://Player/overcharge_rig/overcharge_rig.gd" id="18_b1ygp"]
 [ext_resource type="Script" uid="uid://chujfaxkmp1qp" path="res://components/health/health.gd" id="19_o28un"]
 
@@ -236,6 +237,16 @@ theme_override_font_sizes/font_size = 28
 text = "100
 "
 
+[node name="DamageFlash" type="ColorRect" parent="PlayerUI" unique_id=779486671]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9137255, 0, 0, 0)
+script = ExtResource("17_7emwf")
+
 [node name="ShieldComponent" type="Node3D" parent="." unique_id=768481844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("16_b1ygp")
@@ -253,6 +264,7 @@ collision_mask = 32
 shape = SubResource("SphereShape3D_ktebk")
 
 [node name="OverchargeRig" type="Node3D" parent="." unique_id=1092639379]
+visible = false
 script = ExtResource("18_b1ygp")
 
 [node name="LeftRock" type="Node3D" parent="OverchargeRig" unique_id=1964835528]
