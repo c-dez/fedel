@@ -12,12 +12,18 @@ extends Node3D
 @onready var left_rock: Node3D = $LeftRock
 @onready var right_rock: Node3D = $RightRock
 
+@onready var left_mesh:MeshInstance3D = $LeftRock/Mesh
+@onready var right_mesh:MeshInstance3D = $RightRock/Mesh
+
+
 var floating := false
 var float_time := 0.0
 
 func _ready() -> void:
 	visible = false
 	owner.get_node('StateMachine').connect('shield_state_changed', _on_shield_state_changed)
+
+
 
 func _process(delta: float) -> void:
 	if not floating:
@@ -29,8 +35,9 @@ func _process(delta: float) -> void:
 
 	right_rock.position.y = rock_height + sin(float_time * float_speed + 1.0) * float_amplitude
 
-	left_rock.rotate_y(rotation_speed * delta)
-	right_rock.rotate_y(-rotation_speed * delta)
+	left_mesh.rotate_y(rotation_speed * delta)
+	right_mesh.rotate_y(-rotation_speed * delta)
+
 
 
 func enter_overcharge() -> void:
@@ -50,25 +57,25 @@ func enter_overcharge() -> void:
 		-0.5
 	)
 
-    # Subida de la primera roca.
+	# Subida de la primera roca.
 	var left_tween = create_tween()
 	left_tween.tween_property(
-        left_rock,
-        "position:y",
-        rock_height,
-        rise_duration
-    ).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		left_rock,
+		"position:y",
+		rock_height,
+		rise_duration
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-    # La segunda roca sube ligeramente después.
+	# La segunda roca sube ligeramente después.
 	var right_tween = create_tween()
 	right_tween.tween_interval(0.12)
 	right_tween.tween_property(
-        right_rock,
-        "position:y",
-        rock_height,
-        rise_duration
-    ).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		right_rock,
+		"position:y",
+		rock_height,
+		rise_duration
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	await right_tween.finished
 	floating = true
@@ -80,18 +87,18 @@ func exit_overcharge() -> void:
 	tween.set_parallel(true)
 
 	tween.tween_property(
-        left_rock,
-        "position:y",
-        rock_height - rise_distance,
-        rise_duration
-    )
+		left_rock,
+		"position:y",
+		rock_height - rise_distance,
+		rise_duration
+	)
 
 	tween.tween_property(
-        right_rock,
-        "position:y",
-        rock_height - rise_distance,
-        rise_duration
-    )
+		right_rock,
+		"position:y",
+		rock_height - rise_distance,
+		rise_duration
+	)
 
 	await tween.finished
 	visible = false

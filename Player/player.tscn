@@ -195,7 +195,7 @@ script = ExtResource("18_b1ygp")
 
 [node name="LeftRock" type="Node3D" parent="OverchargeRig" unique_id=1964835528]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OverchargeRig/LeftRock" unique_id=356107965]
+[node name="Mesh" type="MeshInstance3D" parent="OverchargeRig/LeftRock" unique_id=356107965]
 mesh = SubResource("SphereMesh_latbv")
 
 [node name="Muzzle" type="Marker3D" parent="OverchargeRig/LeftRock" unique_id=413290883]
@@ -207,8 +207,12 @@ mesh = SubResource("BoxMesh_latbv")
 
 [node name="RightRock" type="Node3D" parent="OverchargeRig" unique_id=979469411]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OverchargeRig/RightRock" unique_id=1315287492]
+[node name="Mesh" type="MeshInstance3D" parent="OverchargeRig/RightRock" unique_id=1315287492]
 mesh = SubResource("SphereMesh_3b5d0")
 
 [node name="Muzzle" type="Marker3D" parent="OverchargeRig/RightRock" unique_id=549116037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6608887)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="OverchargeRig/RightRock/Muzzle" unique_id=903836368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4654541)
+mesh = SubResource("BoxMesh_latbv")
