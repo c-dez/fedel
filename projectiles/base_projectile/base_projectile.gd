@@ -18,7 +18,9 @@ signal projectile_expired
 var velocity := Vector3.ZERO
 var shooter: Node = null
 var launched: bool = false
-
+# particles
+const TERRAIN_IMPACT: PackedScene = preload('res://projectiles/particles/terrain/terrain_impact.tscn')
+const IMPACT_WAVE :PackedScene =  preload('res://projectiles/particles/terrain/ground_impact_wave.tscn')
 
 # var collision_mask = 
 
@@ -43,10 +45,10 @@ func _physics_process(delta: float) -> void:
 
 	
 func launch(
-	direction:Vector3,
-	source:Node3D = null,
+	direction: Vector3,
+	source: Node3D = null,
 	speed_override: float = -1.0
-)->void:
+) -> void:
 	shooter = source
 
 	var projectile_speed = speed if speed_override < 0.0 else speed_override
@@ -58,8 +60,7 @@ func launch(
 	launched = true
 
 	
-
-func _on_body_entered(body:Node3D) -> void:
+func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group('enemy'):
 		print('body entered: ', body.name)
 
@@ -67,12 +68,23 @@ func _on_body_entered(body:Node3D) -> void:
 		print('player hit')
 
 	if body.is_in_group('terrain'):
-		pass
-	pass
+		spawn_terrain_impact()
+		queue_free()
+		return
 
 
-func _on_area_entered(area:Area3D):
-	if area.is_in_group('enemy') :
+func spawn_terrain_impact() -> void:
+	var impact = TERRAIN_IMPACT.instantiate()
+	get_tree().current_scene.add_child(impact)
+	impact.global_position = global_position
+
+	var wave:Node3D = IMPACT_WAVE.instantiate()
+	get_tree().current_scene.add_child(wave)
+	wave.global_position = global_position
+
+
+func _on_area_entered(area: Area3D):
+	if area.is_in_group('enemy'):
 		print('area entered: ', area.name)
 	pass
 

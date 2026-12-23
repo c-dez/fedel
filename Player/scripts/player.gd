@@ -24,6 +24,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	skin.global_position = global_position
+	if Input.is_action_just_pressed('exit'):
+		get_tree().quit()
 	pass
 
 
